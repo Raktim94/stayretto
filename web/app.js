@@ -98,7 +98,7 @@ const range = () => { const f = sessionStorage.getItem("rf") ?? today().slice(0,
 let needOtp = false;
 function loginView() {
   const msg = h("p", { class: "err", role: "alert" });
-  return h("div", { class: "login" }, h("h1", {}, "StayRetto"), h("p", { class: "muted" }, "Hotel management software by Raktim Ranjit"), h("p", { class: "muted" }, "Sign in with the account your manager created."),
+  return h("div", { class: "login" }, h("h1", {}, "StayRetto"), h("p", { class: "muted" }, link("https://raktimranjit.com", "Hotel management software by Raktim Ranjit")), h("p", { class: "muted" }, "Sign in with the account your manager created."),
     h("form", { onsubmit: async (e) => {
       e.preventDefault(); msg.textContent = "";
       try { const r = await api("/api/login", "POST", fd(e)); me = r.user; needOtp = false; await render(); } catch (err) { if (err.code === "otp_required") { needOtp = true; await render(); toast(err.message); } else msg.textContent = err.message; }
@@ -866,6 +866,29 @@ function openSearch() {
     onPick: (it) => { if (it.res) openStay(it.res); else if (it.guest) { sub.q = it.guest; go("guests"); } else go("rooms"); },
   });
 }
+/** The bottom tab bar on phones/tablets scrolls sideways; this lists every section in one place. */
+function openSections() {
+  const allowed = me.perms ? tabsForPerms(me) : ROLE_TABS[me.role];
+  const groups = [...new Set(TABS.filter((t) => allowed.includes(t[0])).map((t) => t[3]))];
+  const { close } = sheet("All sections", groups.map((g) => [
+    h("p", { class: "sec-group" }, g),
+    h("div", { class: "sec-list" }, TABS.filter((t) => allowed.includes(t[0]) && t[3] === g).map(([id, label, ic]) =>
+      h("button", { type: "button", class: "sec-item" + (id === tab ? " current" : ""), onclick: () => { close(); tab = id; sub = {}; sessionStorage.setItem("tab", id); render(); } }, icon(ic), label))),
+  ]));
+}
+/** Empty Arrivals/Departures cards get a useful one-line next step; the dashboard data itself is not touched. */
+function dashboardNextSteps(root) {
+  const desk = can(me, "stays");
+  const arrivals = root.querySelector("#arrivals .empty");
+  if (arrivals) arrivals.textContent = /checked in/.test(arrivals.textContent)
+    ? "Everyone expected today has checked in." + (desk ? " Open Front desk for the full reservation list." : "")
+    : desk ? "No arrivals today. Press n or use New booking to add a reservation."
+    : "No arrivals today. New bookings appear here once the front desk makes them.";
+  const departures = root.querySelector("#departures .empty");
+  if (departures) departures.textContent = /done/.test(departures.textContent)
+    ? "All departures are done." + (desk ? " Open Front desk to settle any open folios." : "")
+    : desk ? "No departures today. Check the Calendar for upcoming check-outs." : "No departures today.";
+}
 const ctx = { api, h, money, toMinor, major, masterFolio: (g) => folioDialog({ id: 0, code: g.code, guest_name: `${g.name} (master bill)`, folios: [{ id: g.master_folio_id }], status: "group", account_id: g.account_id }), checkIn: (id, o) => checkInFlow(ctx, id, o), checkOut: (id, o) => checkOutFlow(ctx, id, o), today, act, toast, can: (p) => can(me, p), go, openStay, newBooking, changeDates, openSearch, render: () => render(), STAY };
 document.addEventListener("keydown", (e) => {
   if (!me || document.querySelector("dialog[open]")) return;
@@ -891,11 +914,12 @@ async function render() {
   const groups = [...new Set(TABS.filter((t) => allowed.includes(t[0])).map((t) => t[3]))];
   const side = h("aside", { class: "side" }, h("div", { class: "brand" }, h("b", {}, info.hotel_name), h("small", {}, "StayRetto")),
     h("nav", { class: "tabs", "aria-label": "Sections" }, groups.map((g) => [h("p", { class: "grp" }, g), TABS.filter((t) => allowed.includes(t[0]) && t[3] === g).map(([id, label, ic]) => h("button", { type: "button", "aria-current": id === tab ? "page" : null, title: label, onclick: () => { tab = id; sub = {}; sessionStorage.setItem("tab", id); render(); } }, icon(ic), label))])),
+    h("button", { class: "sections-btn", type: "button", onclick: openSections }, "Sections"),
     h("div", { class: "who" }, h("span", {}, me.name), h("small", {}, me.role.replace("_", " ")), h("button", { class: "linkbtn", type: "button", onclick: async () => { await api("/api/logout", "POST"); me = null; render(); } }, "Sign out")));
   const top = h("header", { class: "top" }, h("button", { class: "searchbtn", type: "button", onclick: openSearch, "aria-label": "Search guests, bookings and rooms" }, icon("search", 16), h("span", {}, "Search guests, bookings, rooms"), h("kbd", {}, "/")),
     h("span", { class: "meta" }, h("span", { class: "chip-date" }, info.business_date), can(me, "stays") ? h("button", { class: "btn sm", type: "button", onclick: () => newBooking() }, icon("plus", 14), " New booking") : null));
   $app.replaceChildren(h("div", { class: "shell" }, side, h("div", { class: "content" }, top, main)));
-  try { main.replaceChildren(await VIEWS[tab]()); } catch (err) { main.replaceChildren(h("p", { role: "alert", class: "err" }, err.message)); }
+  try { main.replaceChildren(await VIEWS[tab]()); if (tab === "home") dashboardNextSteps(main); } catch (err) { main.replaceChildren(h("p", { role: "alert", class: "err" }, err.message)); }
   window.scrollTo(0, scroll);
 }
 render();
