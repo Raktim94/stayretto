@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: StayRetto
+abstract: Hotel management software by Raktim Ranjit, open source, with reservations, guest billing, night audit, housekeeping, restaurant and payroll.
+type: software
+version: 0.2.0
+date-released: 2026-11-04
+license: AGPL-3.0-only
+repository-code: https://github.com/Raktim94/stayretto
+authors:
+  - family-names: Ranjit
+    given-names: Raktim
+    website: https://raktimranjit.com

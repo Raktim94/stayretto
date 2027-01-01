@@ -1,0 +1,12 @@
+{
+  "code": "EXAMPLE",
+  "name": "Template: copy this file, rename it, and fill in your country's rules",
+  "currency": "USD",
+  "version": "0",
+  "status": "draft",
+  "verify": ["This is a template with invented numbers. It is not a real country pack. Do not use it to pay staff."],
+  "rules": [
+    { "id": "social_employee", "name": "Social contribution (employee)", "side": "employee", "kind": "percent", "base": "gross", "rate_bp": 500, "ceiling": 500000 },
+    { "id": "social_employer", "name": "Social contribution (employer)", "side": "employer", "kind": "percent", "base": "gross", "rate_bp": 700, "ceiling": 500000 }
+  ]
+}
