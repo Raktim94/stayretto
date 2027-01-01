@@ -1,0 +1,14 @@
+# Single hotel. Not yet built and run end to end by the maintainers: see docs/OPERATIONS.md.
+services:
+  hotel:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1996:1996"
+    environment:
+      COOKIE_SECURE: "0"          # set to "1" when served over HTTPS through your reverse proxy
+      BACKUP_INTERVAL_HOURS: "24" # a verified backup is written to /data/backups daily and the newest 14 are kept
+    volumes:
+      - hotel-data:/data
+volumes:
+  hotel-data:

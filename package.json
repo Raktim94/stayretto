@@ -1,0 +1,42 @@
+{
+  "name": "nodedr-hotel",
+  "version": "0.2.0",
+  "description": "Open-source hotel management system: reservations that cannot overbook, guest billing and tax invoices, night audit, housekeeping, restaurant POS with room charge, staff payroll, reports. Self-hosted, SQLite, no dependencies.",
+  "homepage": "https://hotel.nodedr.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Raktim94/nodedr-hotel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Raktim94/nodedr-hotel/issues"
+  },
+  "author": "Raktim Ranjit <info@nodedr.com> (https://www.raktimranjit.com/about)",
+  "keywords": [
+    "hotel",
+    "hotel-management",
+    "property-management-system",
+    "pms",
+    "hotel-software",
+    "restaurant-pos",
+    "night-audit",
+    "payroll",
+    "self-hosted",
+    "open-source",
+    "sqlite",
+    "nodejs"
+  ],
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "init": "node src/cli.js init",
+    "demo": "node src/cli.js demo",
+    "test": "node --test",
+    "backup": "node src/cli.js backup",
+    "test:e2e": "node e2e/run.mjs"
+  }
+}

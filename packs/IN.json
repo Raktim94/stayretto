@@ -1,0 +1,28 @@
+{
+  "code": "IN",
+  "name": "India (DRAFT, unreviewed)",
+  "currency": "INR",
+  "version": "2026.1-draft",
+  "status": "draft",
+  "verify": [
+    "Every rate and ceiling below was taken from secondary web sources (consultant blogs), not from the EPFO, ESIC or Income Tax notifications. Verify each against the official notification.",
+    "EPF wage ceiling: sources disagree (Rs 15,000 per month vs a reported rise to Rs 25,000 from 17 Sep 2026). 15,000 is used here; confirm.",
+    "ESI applies to establishments covered under the Act; confirm coverage, the Rs 21,000 ceiling and the 0.75% / 3.25% split.",
+    "Professional tax is state-specific: no slabs are shipped. Add your state's slabs under rules[professional_tax].regions and set the payroll region.",
+    "TDS uses the new-regime slabs for FY 2025-26 as commonly published (standard deduction 75,000; rebate up to 12,00,000 taxable; 4% cess). Employees who opted for the old regime, perquisites, other income and marginal relief are NOT modelled. Confirm the rates for the financial year being paid.",
+    "The four labour codes in force from 21 Nov 2025 changed the definition of wages for several contributions; this pack does not model that change. Confirm with a labour-law adviser.",
+    "Amounts are in paise (minor units)."
+  ],
+  "rules": [
+    { "id": "epf_employee", "name": "Provident fund (employee)", "side": "employee", "kind": "percent", "base": "basic", "rate_bp": 1200, "ceiling": 1500000 },
+    { "id": "epf_employer", "name": "Provident fund (employer)", "side": "employer", "kind": "percent", "base": "basic", "rate_bp": 1200, "ceiling": 1500000 },
+    { "id": "esi_employee", "name": "ESI (employee)", "side": "employee", "kind": "percent", "base": "gross", "rate_bp": 75, "applies_if": { "max_gross": 2100000 } },
+    { "id": "esi_employer", "name": "ESI (employer)", "side": "employer", "kind": "percent", "base": "gross", "rate_bp": 325, "applies_if": { "max_gross": 2100000 } },
+    { "id": "professional_tax", "name": "Professional tax", "side": "employee", "kind": "slab_by_region", "base": "gross", "regions": {} },
+    { "id": "tds_salary", "name": "Income tax on salary (TDS)", "side": "employee", "kind": "annual_slab", "months": 12, "standard_deduction": 7500000, "rebate_up_to": 120000000, "cess_bp": 400,
+      "slabs": [
+        { "upto": 40000000, "rate_bp": 0 }, { "upto": 80000000, "rate_bp": 500 }, { "upto": 120000000, "rate_bp": 1000 }, { "upto": 160000000, "rate_bp": 1500 },
+        { "upto": 200000000, "rate_bp": 2000 }, { "upto": 240000000, "rate_bp": 2500 }, { "upto": null, "rate_bp": 3000 }
+      ] }
+  ]
+}

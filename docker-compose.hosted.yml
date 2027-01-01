@@ -1,0 +1,17 @@
+# Hosted mode: one isolated database per hotel, chosen by sub-domain (acme.stays.example.com).
+# Put a reverse proxy with a wildcard TLS certificate in front. Sign-up, billing and an admin console are NOT included:
+# create hotels with `docker compose -f docker-compose.hosted.yml run --rm hotel node src/cli.js tenant <slug> "<Hotel name>"`.
+services:
+  hotel:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1996:1996"
+    environment:
+      TENANT_DIR: /data/tenants
+      TENANT_BASE_DOMAIN: stays.example.com
+      COOKIE_SECURE: "1"
+    volumes:
+      - hotel-tenants:/data
+volumes:
+  hotel-tenants:
