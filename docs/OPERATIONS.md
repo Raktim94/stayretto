@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Node.js 22.13+ (Node 24 recommended) on any machine that can stay on: a small PC, mini-server or cloud VM. One process, one database file.
+Node.js 26+ on any machine that can stay on: a small PC, mini-server or cloud VM. One process, one database file.
 
 ## Install and first start
 
@@ -12,7 +12,7 @@ ADMIN_PASSWORD='a-long-password' npm run init     # empty hotel, owner account o
 npm start                                          # http://127.0.0.1:1996
 ```
 
-Verified: this path, on Node 22, from a clean copy. Use `npm run demo` for sample data.
+Verified: this path, on Node 26. Use `npm run demo` for sample data.
 
 First steps in the UI, in order: **Setup > Hotel & tax** (name, address, your tax ID, home state, currency, tax rules), **Rooms & rates**, **Restaurant menu**, **Users & security** (create staff accounts, turn on two-factor sign-in for yourself). Create staff with the screen or `NEW_USER_PASSWORD='...' node src/cli.js user <username> <role> "<Full name>"`.
 
@@ -69,7 +69,7 @@ Daily: run **night audit** after the restaurant closes. It refuses to run while 
 | Locked out after failed passwords | Five failures lock that username, 20 lock that client address, for 15 minutes. Behind a reverse proxy set `TRUST_PROXY` (for example `loopback`) so each visitor has their own address. |
 | Lost two-factor device | Another owner can reset your password; or stop the server and clear `totp_enabled` for your user with the `sqlite3` shell. |
 | Forgot the only owner password | On the server, run `NEW_USER_PASSWORD='a-long-password' node src/cli.js user rescue owner "Rescue owner"` (with the same `DB_PATH`), sign in as `rescue`, then reset the old account's password in Setup > Users and deactivate `rescue`. |
-| `Cannot find module 'node:sqlite'` | Node is older than 22.5. Upgrade to 22.13 or newer. |
+| `Cannot find module 'node:sqlite'` | Node is older than 22.5. Upgrade to Node 26 or newer. |
 | Payroll says a pack is not applied | Draft packs need acknowledgement in Staff > Country pack. |
 
 ## Health and shutdown

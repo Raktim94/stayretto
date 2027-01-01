@@ -8,7 +8,7 @@ Rooms, reservations, guest billing, housekeeping, restaurant and staff payroll i
 
 [![tests](https://github.com/Raktim94/stayretto/actions/workflows/ci.yml/badge.svg)](https://github.com/Raktim94/stayretto/actions/workflows/ci.yml)
 [![license: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
-![node: 22.13+](https://img.shields.io/badge/node-%E2%89%A522.13-green)
+![node: 26+](https://img.shields.io/badge/node-%E2%89%A526-green)
 ![runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![status: pre-release](https://img.shields.io/badge/status-pre--release-orange)
 
@@ -31,7 +31,7 @@ Small hotels and guest houses that today combine a booking tool, a restaurant ti
 
 ## Quick start
 
-Requires **Node.js 22.13 or newer**; no other dependencies.
+Requires **Node.js 26 or newer**; no other dependencies.
 
 ```bash
 git clone https://github.com/Raktim94/stayretto.git

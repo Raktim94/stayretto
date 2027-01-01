@@ -1,7 +1,7 @@
 # Contributing
 
 1. Open an issue first for anything larger than a bug fix.
-2. Node.js 22.13+. There are no dependencies to install: `npm test` runs the suite.
+2. Node.js 26+. There are no dependencies to install: `npm test` runs the suite.
 3. Every change to money, availability, night audit or payroll needs a test in `test/hotel.test.js` that fails without the change.
 4. Keep money in integer minor units and rates in basis points. Never use floating point for amounts.
 5. Contributors must agree to license their work under AGPL-3.0 (a contributor licence agreement will be added before outside contributions are merged). Do not add runtime dependencies without discussing it; zero-dependency is a feature.
