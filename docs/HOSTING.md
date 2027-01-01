@@ -1,6 +1,6 @@
 # Hosted mode
 
-NodeDR Hotel can run in two ways from the same code:
+StayRetto can run in two ways from the same code:
 
 1. **Self-hosted (single hotel).** One process, one database file, on the hotel's own machine. This is the default.
 2. **Hosted (many hotels).** `TENANT_DIR` and `TENANT_BASE_DOMAIN` switch the server to one **isolated database per hotel**, chosen by sub-domain (`sunrise.stays.example.com` -> `tenants/sunrise.db`).

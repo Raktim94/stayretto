@@ -214,3 +214,5 @@ table.rgrid{border-collapse:collapse;font-size:12px}table.rgrid th,table.rgrid t
 form.bulk fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0}form.bulk .check{display:inline-flex;margin-right:12px}
 
 pre.code{white-space:pre-wrap;word-break:break-all;background:var(--hl);border-radius:8px;padding:10px 12px;font:12px/1.4 ui-monospace,monospace}
+
+.login-logo{display:block;width:80px;height:80px;border-radius:20px;margin-bottom:18px}

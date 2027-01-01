@@ -1,14 +1,14 @@
 {
-  "name": "nodedr-hotel",
+  "name": "stayretto",
   "version": "0.2.0",
   "description": "Open-source hotel management system: reservations that cannot overbook, guest billing and tax invoices, night audit, housekeeping, restaurant POS with room charge, staff payroll, reports. Self-hosted, SQLite, no dependencies.",
   "homepage": "https://hotel.nodedr.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Raktim94/nodedr-hotel.git"
+    "url": "git+https://github.com/Raktim94/stayretto.git"
   },
   "bugs": {
-    "url": "https://github.com/Raktim94/nodedr-hotel/issues"
+    "url": "https://github.com/Raktim94/stayretto/issues"
   },
   "author": "Raktim Ranjit <info@nodedr.com> (https://www.raktimranjit.com/about)",
   "keywords": [

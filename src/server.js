@@ -209,7 +209,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const stopJobs = source instanceof TenantPool ? () => {} : stopJobsHandle;
   startServer(source, { port, host, stopJobs }).then(({ shutdown }) => {
-    console.log(`NodeDR Hotel listening on http://${host}:${port}`);
+    console.log(`StayRetto listening on http://${host}:${port}`);
     for (const sig of ["SIGTERM", "SIGINT"]) process.once(sig, () => { console.log(`${sig}: finishing requests, then exiting`); shutdown().then(() => process.exit(0)); });
   });
 }

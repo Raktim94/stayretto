@@ -1,6 +1,16 @@
-# NodeDR Hotel
+<div align="center">
 
-[![tests](https://github.com/Raktim94/nodedr-hotel/actions/workflows/ci.yml/badge.svg)](https://github.com/Raktim94/nodedr-hotel/actions/workflows/ci.yml)
+<img src="web/stayretto-logo.png" alt="StayRetto logo" width="120">
+
+# StayRetto
+
+**Hotel management software by [Raktim Ranjit](https://www.raktimranjit.com/)**
+
+Designed, built and maintained by **Raktim Ranjit**.
+
+</div>
+
+[![tests](https://github.com/Raktim94/stayretto/actions/workflows/ci.yml/badge.svg)](https://github.com/Raktim94/stayretto/actions/workflows/ci.yml)
 ![licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)
 ![node: 22.13+](https://img.shields.io/badge/node-%E2%89%A522.13-green)
 ![dependencies: none](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
@@ -8,7 +18,7 @@
 
 **Run your whole hotel from one open-source system: rooms, guest billing, restaurant and staff payroll in a single ledger.**
 
-Small hotels and guest houses usually stitch together a booking tool, a restaurant till, a payroll spreadsheet and a notebook for housekeeping. Charges get re-typed, rooms get sold twice and month-end never matches. NodeDR Hotel keeps everything in one database, so the bill, the restaurant check, the payslip and the report always agree. It takes bookings with no internet, and has no per-room or per-user fee.
+Small hotels and guest houses usually stitch together a booking tool, a restaurant till, a payroll spreadsheet and a notebook for housekeeping. Charges get re-typed, rooms get sold twice and month-end never matches. StayRetto keeps everything in one database, so the bill, the restaurant check, the payslip and the report always agree. It takes bookings with no internet, and has no per-room or per-user fee.
 
 **[Try it in two minutes](#try-it-in-two-minutes)** · **[Website](https://hotel.nodedr.com)** · **[What works](#what-works-today)** · **[What is not built](#what-is-not-built-read-before-you-adopt)** · **[Docs](#documentation)** · **[Roadmap](docs/ROADMAP.md)**
 
@@ -25,8 +35,8 @@ Small hotels and guest houses usually stitch together a booking tool, a restaura
 Requires **Node.js 22.13 or newer**; no other dependencies.
 
 ```bash
-git clone https://github.com/Raktim94/nodedr-hotel.git
-cd nodedr-hotel
+git clone https://github.com/Raktim94/stayretto.git
+cd stayretto
 ADMIN_PASSWORD='choose-a-long-password' npm run init
 npm start
 ```
@@ -91,7 +101,7 @@ Run `npm test` (133 tests, no browser needed). Run `npm run test:e2e` to drive e
 
 ## Support and contributing
 
-Questions and bugs: [open an issue](https://github.com/Raktim94/nodedr-hotel/issues). Security problems: [SECURITY.md](SECURITY.md); do not file a public issue. See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful contribution now is **a real hotel's feedback**: what is missing from your day?
+Questions and bugs: [open an issue](https://github.com/Raktim94/stayretto/issues). Security problems: [SECURITY.md](SECURITY.md); do not file a public issue. See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful contribution now is **a real hotel's feedback**: what is missing from your day?
 
 ## Licence and commercial options
 

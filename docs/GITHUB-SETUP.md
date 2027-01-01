@@ -27,7 +27,7 @@ Before you do: confirm nothing private is in the history (`git log --stat | grep
 
 ## 7. First release
 ```bash
-git tag -a v0.2.0 -m "NodeDR Hotel 0.2.0 (pre-release)" && git push origin v0.2.0
+git tag -a v0.2.0 -m "StayRetto 0.2.0 (pre-release)" && git push origin v0.2.0
 gh release create v0.2.0 --prerelease --title "0.2.0 (pre-release)" --notes-file CHANGELOG.md
 ```
 The release is marked pre-release on purpose: the software has not been used in a live hotel.

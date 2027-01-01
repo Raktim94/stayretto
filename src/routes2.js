@@ -408,7 +408,7 @@ r("POST", "/api/auto-assign", "stays", ({ db, user, body }) => autoAssign(db, us
 r("POST", "/api/reservations/:id/assign-room", "stays", ({ db, user, params, body }) => assignRoom(db, user, Number(params.id), body.room_id ?? null));
 
 r("GET", "/api/openapi.json", "any", () => ({
-  openapi: "3.0.3", info: { title: "NodeDR Hotel API", version: "0.2.0", description: "Session cookie auth. Every non-GET request needs header x-hotel-csrf: 1. Money is integer minor units." },
+  openapi: "3.0.3", info: { title: "StayRetto API", version: "0.2.0", description: "Session cookie auth. Every non-GET request needs header x-hotel-csrf: 1. Money is integer minor units." },
   paths: Object.fromEntries([...new Set(routes.map((x) => x.path))].sort().map((p) => [p.replace(/:(\w+)/g, "{$1}"), Object.fromEntries(routes.filter((x) => x.path === p).map((x) => [x.method.toLowerCase(), { summary: `${x.method} ${p}`, "x-permission": x.perm ?? "public", responses: { 200: { description: "OK" } } }]))])),
 }));
 void setSetting; void getReservation; void postPayment; void requireShiftIfEnabled;

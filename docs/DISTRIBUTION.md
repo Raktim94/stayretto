@@ -12,7 +12,7 @@ Setup > Channels and messages > Calendar sync.
 
 ## 2. Channel manager link (the real fix)
 
-Pick a channel-manager provider that offers a webhook or API for PMS partners (for example the white-label services listed in the market research). NodeDR Hotel provides:
+Pick a channel-manager provider that offers a webhook or API for PMS partners (for example the white-label services listed in the market research). StayRetto provides:
 
 **Outbound: availability.** Configure the provider's URL and a shared secret. After each night audit, and whenever queued, a JSON message is POSTed:
 

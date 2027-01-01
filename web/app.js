@@ -98,7 +98,7 @@ const range = () => { const f = sessionStorage.getItem("rf") ?? today().slice(0,
 let needOtp = false;
 function loginView() {
   const msg = h("p", { class: "err", role: "alert" });
-  return h("div", { class: "login" }, h("h1", {}, "NodeDR Hotel"), h("p", { class: "muted" }, "Sign in with the account your manager created."),
+  return h("div", { class: "login" }, h("img", { class: "login-logo", src: "/stayretto-logo.png", alt: "" }), h("h1", {}, "StayRetto"), h("p", { class: "muted" }, "Hotel management software by Raktim Ranjit"), h("p", { class: "muted" }, "Sign in with the account your manager created."),
     h("form", { onsubmit: async (e) => {
       e.preventDefault(); msg.textContent = "";
       try { const r = await api("/api/login", "POST", fd(e)); me = r.user; needOtp = false; await render(); } catch (err) { if (err.code === "otp_required") { needOtp = true; await render(); toast(err.message); } else msg.textContent = err.message; }
@@ -498,7 +498,7 @@ async function channelsView() {
     out.append(table(["Name", "Type", "Direction", "Link", "Last sync", ""], feeds.map((f) => h("tr", {}, h("td", {}, f.name), h("td", {}, f.room_type), h("td", {}, f.direction), h("td", {}, f.direction === "export" ? `${location.origin}/ical/${f.token}.ics` : f.url), h("td", {}, f.last_error ? pill(f.last_error, "bad") : f.last_sync ?? "—"), h("td", {}, btn("Remove", () => api(`/api/ical-feeds/${f.id}`, "DELETE"), null, "alt"))))));
   } else if (which === "cm") {
     const [st, box] = await Promise.all([api("/api/settings"), api("/api/channel/outbox")]);
-    out.append(card("Channel manager link", h("p", { class: "muted" }, "NodeDR Hotel does not connect to Booking.com, Airbnb or similar directly (they require a certified connectivity partner). This is the signed link a channel manager needs: we post availability updates to its URL, and it posts reservations to ours. Ask your provider for their webhook details."),
+    out.append(card("Channel manager link", h("p", { class: "muted" }, "StayRetto does not connect to Booking.com, Airbnb or similar directly (they require a certified connectivity partner). This is the signed link a channel manager needs: we post availability updates to its URL, and it posts reservations to ours. Ask your provider for their webhook details."),
       h("p", {}, "Reservations endpoint: ", h("code", {}, `${location.origin}/api/webhooks/channel`), " (signature header x-signature = HMAC-SHA256 of the body with the shared secret)"),
       formOf([F("channel_webhook_url", "Provider's URL for availability updates", { v: st.channel_webhook_url }), F("channel_inbound_secret", "Shared secret", { v: st.channel_inbound_secret })], (d) => api("/api/settings", "PUT", d), "Save", "Saved"), h("p", {}, btn("Send queued updates now", async () => { const r = await api("/api/channel/flush", "POST"); toast(r.skipped ?? `${r.sent} sent, ${r.failed} failed`); }, null, "alt"))));
     out.append(await channexCard());
@@ -889,7 +889,7 @@ async function render() {
   const scroll = window.scrollY;
   const main = h("main", { id: "main", tabindex: "-1" }, h("div", { class: "skeleton", "aria-hidden": "true" }, h("i"), h("i"), h("i")));
   const groups = [...new Set(TABS.filter((t) => allowed.includes(t[0])).map((t) => t[3]))];
-  const side = h("aside", { class: "side" }, h("div", { class: "brand" }, h("b", {}, info.hotel_name), h("small", {}, "NodeDR Hotel")),
+  const side = h("aside", { class: "side" }, h("div", { class: "brand" }, h("b", {}, info.hotel_name), h("small", {}, "StayRetto")),
     h("nav", { class: "tabs", "aria-label": "Sections" }, groups.map((g) => [h("p", { class: "grp" }, g), TABS.filter((t) => allowed.includes(t[0]) && t[3] === g).map(([id, label, ic]) => h("button", { type: "button", "aria-current": id === tab ? "page" : null, title: label, onclick: () => { tab = id; sub = {}; sessionStorage.setItem("tab", id); render(); } }, icon(ic), label))])),
     h("div", { class: "who" }, h("span", {}, me.name), h("small", {}, me.role.replace("_", " ")), h("button", { class: "linkbtn", type: "button", onclick: async () => { await api("/api/logout", "POST"); me = null; render(); } }, "Sign out")));
   const top = h("header", { class: "top" }, h("button", { class: "searchbtn", type: "button", onclick: openSearch, "aria-label": "Search guests, bookings and rooms" }, icon("search", 16), h("span", {}, "Search guests, bookings, rooms"), h("kbd", {}, "/")),

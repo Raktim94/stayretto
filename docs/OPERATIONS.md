@@ -7,7 +7,7 @@ Node.js 22.13+ (Node 24 recommended) on any machine that can stay on: a small PC
 ## Install and first start
 
 ```bash
-git clone https://github.com/Raktim94/nodedr-hotel.git && cd nodedr-hotel
+git clone https://github.com/Raktim94/stayretto.git && cd stayretto
 ADMIN_PASSWORD='a-long-password' npm run init     # empty hotel, owner account only
 npm start                                          # http://127.0.0.1:1996
 ```

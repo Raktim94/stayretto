@@ -1,6 +1,6 @@
 # Payroll guide
 
-Pay rules are configuration. NodeDR Hotel is **not** a statutory-compliance service: country packs are data files that someone must review. Read [COMPLIANCE.md](COMPLIANCE.md).
+Pay rules are configuration. StayRetto is **not** a statutory-compliance service: country packs are data files that someone must review. Read [COMPLIANCE.md](COMPLIANCE.md).
 
 ## Attendance
 

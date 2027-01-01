@@ -1,6 +1,6 @@
-# NodeDR Hotel: market-readiness gap analysis
+# StayRetto: market-readiness gap analysis
 
-Prepared 2026-11-04. Companion to `RESEARCH.md` (problems with current software). This document answers: **what does a hotel need, what does NodeDR Hotel v0.1 have, and what must be added before a hotel can safely run on it?**
+Prepared 2026-11-04. Companion to `RESEARCH.md` (problems with current software). This document answers: **what does a hotel need, what does StayRetto v0.1 have, and what must be added before a hotel can safely run on it?**
 
 ## 0. How this was researched, and its limits
 
@@ -13,7 +13,7 @@ Prepared 2026-11-04. Companion to `RESEARCH.md` (problems with current software)
 
 ## 1. Verdict on market-readiness
 
-NodeDR Hotel v0.1 covers the core ledger well (bookings, folios, night audit, restaurant room charge, payroll arithmetic, reports). It lacks most of what a hotel needs to **operate a normal day**, and everything needed to **stay legal in India**. The gaps fall into five groups:
+StayRetto v0.1 covers the core ledger well (bookings, folios, night audit, restaurant room charge, payroll arithmetic, reports). It lacks most of what a hotel needs to **operate a normal day**, and everything needed to **stay legal in India**. The gaps fall into five groups:
 
 1. **Day-to-day front-desk actions** missing (modify booking, room move, extend stay, no-show, guest profiles).
 2. **Printed/legal output** missing (tax invoice, credit note, registration card, payslips, Form C data).
@@ -184,7 +184,7 @@ Other countries will have their own equivalents; none were researched.
 
 - Keeping the PMS out of card data is the standard route: hosted payment page or tokenisation, so the hotel typically falls under the lightest SAQ (SAQ A) rather than SAQ D [vendor]. Scope is reduced, not removed: vendor attestations of compliance, staff procedures, and control of scripts on payment pages still apply, and PCI DSS 4.0.1 added payment-page script monitoring [vendor]. The acquirer decides the questionnaire type. **Check the official SAQ A criteria.**
 - India: Razorpay, Stripe and PayU appear in hotel-site offerings, with UPI support [vendor]. Which gateway to support first is an open question.
-- Recommendation: v1 records payments; v1.x adds one gateway via hosted checkout and webhooks. Never accept card numbers into NodeDR Hotel.
+- Recommendation: v1 records payments; v1.x adds one gateway via hosted checkout and webhooks. Never accept card numbers into StayRetto.
 
 ## 5. Competitive landscape (indicative, prices unverified and contradictory)
 

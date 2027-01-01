@@ -2,7 +2,7 @@
 
 See also [GAP-ANALYSIS.md](./GAP-ANALYSIS.md) for the full feature gap matrix, compliance notes and market-readiness plan.
 
-Prepared 2026-11-04 for **NodeDR Hotel** (`nodedr-hotel/`). Scope: what hotel owners and staff complain about in current property management systems (PMS), what a "complete" system must cover, and how each finding maps to a design decision.
+Prepared 2026-11-04 for **StayRetto** (`nodedr-hotel/`). Scope: what hotel owners and staff complain about in current property management systems (PMS), what a "complete" system must cover, and how each finding maps to a design decision.
 
 **How to read the evidence.** Most public material on this topic is vendor marketing or review-site snippets. Nothing below is an independent, audited survey. Each finding is tagged:
 
@@ -13,7 +13,7 @@ Prepared 2026-11-04 for **NodeDR Hotel** (`nodedr-hotel/`). Scope: what hotel ow
 
 ## 1. Problems current owners and staff report
 
-| # | Problem | Evidence | What NodeDR Hotel does about it |
+| # | Problem | Evidence | What StayRetto does about it |
 |---|---------|----------|---------------------------------|
 | 1 | **Hidden fees**: add-on modules, integration charges, payment-processing cuts, long contracts | [reviews] Cloudbeds reviewers cite add-ons plus payment processing as a large monthly cost for a small hotel; a 2026 buyer's guide lists mandatory add-ons and lock-in as common complaints | Self-hosted, AGPL-3.0, every module included, no per-room or per-user fee. Data is a SQLite file you can copy. |
 | 2 | **Slow or unreachable support** (weekends, days to resolve) | [reviews] Hotelogix and Little Hotelier reviewers | You own the server, so the front desk keeps working when a vendor's support queue does not. Public issue tracker; documented backup/restore and troubleshooting. |
@@ -62,12 +62,12 @@ Coverage reflects the code in this repository, not the roadmap.
 
 ## 5. Additional findings (second research pass)
 
-| Finding | Evidence | Consequence for NodeDR Hotel |
+| Finding | Evidence | Consequence for StayRetto |
 |---------|----------|------------------------------|
 | Buyer's guides agree the core is reservations, rate management, channel/booking-engine sync, open APIs and reporting; they **disagree** on housekeeping tools and guest profiles for small hotels | [vendor] [RateGain](https://rategain.com/blog/property-management-system-features-2026-guide/), [Hotelogix](https://www.hotelogix.com/blog/hotel-pms-checklist), [ELO PMS](https://www.elopms.com/blog/hotel-pms-features-checklist) | Reservations, reporting and a documented REST API are done. **Rate management, channel sync and a booking engine are the main gaps** and lead the roadmap. |
 | Integration is a top pain point (one vendor survey says 38%); closed or costly APIs lock hotels in; vendors reportedly charge heavily per connection; switching systems loses data | [vendor] [Hospitality Net](https://www.hospitalitynet.org/opinion/4133512/hospitality-technology-pain-points-why-hoteliers-are-switching-systems), [Hospitality Net](https://www.hospitalitynet.org/opinion/4132902/the-problem-with-pmss-how-to-approach-choosing-new-hotel-tech) | Full REST API with no per-connection fee; data is a plain SQLite file. **Not yet built: bulk CSV export and import tooling**, which belong on the roadmap because lock-in is the other side of migration pain. |
 | Open-source alternative exists: QloApps (PMS, booking engine, channel manager) is free to self-host under OSL-3.0, but many features are paid add-ons (listed examples: housekeeping, occupancy-based pricing) and advanced reporting is described as limited | [reviews/listings] [FitGap](https://us.fitgap.com/products/050909/qloapps), [GetApp](https://www.getapp.com/hospitality-travel-software/a/qloapps) | Do not claim "the only open-source option". Differentiators we can honestly claim: every module included under MIT, restaurant POS and payroll in the same ledger. QloApps is ahead on booking engine and channel manager. |
-| **India: foreign-guest registration.** Hotels must report each foreign guest on Form C within 24 hours of arrival (Foreigners Act 1946, Registration of Foreigners Rules 1992), via the Bureau of Immigration portal; separate Indian/foreign guest registers are expected; police enforcement reported (Gurugram, Jan 2026). Timing and state practice vary; some sources conflict | [official/news] [India.gov.in](https://www.india.gov.in/online-form-c-bureau-immigration), [ImmiHelp](https://www.immihelp.com/nri/foreigner-registration/hotel-keepers-report.html) | **Not built.** NodeDR Hotel stores guest ID type/number but has no nationality field, guest register report or Form C export. Added to roadmap and limitations. Check the portal's current technical requirements before building; no source found on API integration. |
+| **India: foreign-guest registration.** Hotels must report each foreign guest on Form C within 24 hours of arrival (Foreigners Act 1946, Registration of Foreigners Rules 1992), via the Bureau of Immigration portal; separate Indian/foreign guest registers are expected; police enforcement reported (Gurugram, Jan 2026). Timing and state practice vary; some sources conflict | [official/news] [India.gov.in](https://www.india.gov.in/online-form-c-bureau-immigration), [ImmiHelp](https://www.immihelp.com/nri/foreigner-registration/hotel-keepers-report.html) | **Not built.** StayRetto stores guest ID type/number but has no nationality field, guest register report or Form C export. Added to roadmap and limitations. Check the portal's current technical requirements before building; no source found on API integration. |
 
 **Still unknown:** independent data on how often small hotels double-book, real prices for most PMS products, and whether small independent hotels prefer cloud over self-hosted (one source calls cloud the de facto standard, which is a real adoption risk for a self-hosted product).
 
